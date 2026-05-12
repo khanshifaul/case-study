@@ -1,15 +1,16 @@
 # case-study skill
 
-**Purpose**: Write detailed case studies for [shifaul.dev](https://shifaul.dev) blog by analyzing codebases and interviewing the user.
+**Purpose**: Write detailed case studies for [shifaul.dev](https://shifaul.dev) blog by analyzing codebases, git history, and data. Auto-generate from evidence, review with user.
 
 ## What it does
 
 1. Identifies the project (from API or user input)
 2. Fetches existing project data from shifaul.dev API
-3. Analyzes the codebase (README, source files, architecture)
-4. Interviews user for narrative (context, challenges, approach, outcomes)
-5. Drafts a structured case study
-6. Publishes to blog-posts API
+3. Deep analyzes codebase, git history, and docs
+4. Auto-generates answers from evidence (no manual interview)
+5. Presents draft with sources cited
+6. Reviews with user for corrections
+7. Publishes to blog-posts API
 
 ## Setup
 
@@ -23,15 +24,36 @@ Trigger by saying:
 - "case study for project"
 - "document this project"
 
-## Workflow
+## Auto-generation Sources
 
-1. **Identify project** - ask user or query API for their projects
-2. **Fetch existing data** - GET from `/api/projects?owner=me`
-3. **Analyze codebase** - README, package.json, source files
-4. **User interview** - structured questions for narrative
-5. **Draft** - structured sections (Background, Challenge, Solution, Results, Takeaways)
-6. **Review** - show draft, iterate with user
-7. **Publish** - POST to `/api/blog-posts`
+Priority order:
+1. **README.md** - purpose, features, problem statement
+2. **git log** - timeline, commits, feature arcs
+3. **package.json** - tech stack
+4. **docs/** - architecture, ADRs
+5. **src/** - implementation details
+6. **PR descriptions** - feature context
+
+## What it extracts
+
+From each source, auto-generates answers to:
+- **Context**: What problem was this solving?
+- **Challenge**: What were the main obstacles?
+- **Approach**: How was it built?
+- **Outcome**: What was achieved?
+- **Learnings**: What was learned?
+
+## Review Process
+
+Draft is presented with evidence citations:
+```
+I found this from:
+- README: "..." (line X)
+- git commit abc123: "..."
+- src/architecture.ts: "..."
+```
+
+User confirms or corrects each section.
 
 ## API
 
@@ -52,31 +74,16 @@ Content-Type: application/json
 
 ## Case Study Structure
 
-- **Background** - Context and problem statement
-- **The Challenge** - Key challenges and constraints
-- **The Solution** - Approach, architecture, decisions
-- **Technical Deep Dive** - Implementation details
-- **Results & Impact** - Outcomes, metrics
-- **Key Takeaways** - Lessons learned
+- **Background** - Context from README + git origins
+- **The Challenge** - Obstacles from commits + complexity
+- **The Solution** - Approach from feature commits + docs
+- **Technical Deep Dive** - Implementation from code
+- **Results & Impact** - Outcomes from metrics
+- **Key Takeaways** - Learnings from ADR + retrospectives
 
-## Interview Questions
+## Rules
 
-1. What problem were you solving?
-2. What were the main technical challenges?
-3. How did you approach the solution?
-4. What results did you achieve?
-5. What would you do differently?
-
-## Style
-
-- Conversational but professional
-- Include specific metrics
-- Active voice
-- Balance tech with business value
-- Never fabricate facts - verify against code
-
-## Output Options
-
-- **Published** - POST to blog-posts API (default)
-- **Draft** - `"published": false` to save as draft
-- **File** - Write to `case-study-<slug>.md` with markdown
+- Never fabricate - if evidence missing, ask user
+- Always cite sources for key claims
+- Verify all facts with user before publish
+- If API unavailable, output markdown file
