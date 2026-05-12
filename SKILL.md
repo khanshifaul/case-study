@@ -92,14 +92,23 @@ Show draft, ask for edits. Iterate until satisfied.
 
 ### 7. Publish to API
 
+```bash
+curl -X POST http://localhost:4000/api/blog-posts \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Case Study: <Project Name>",
+    "slug": "<project-slug>-case-study",
+    "content": "<markdown content>",
+    "thumbnail": "<image_url>",
+    "tags": ["case-study", "<tech>", "<domain>"],
+    "published": true
+  }'
 ```
-PUT http://localhost:4000/api/projects/<slug>/case-study
-Authorization: Bearer <token>
-Content-Type: application/json
 
-{
-  "caseStudy": { ... }
-}
+Or POST as draft:
+```
+"published": false
 ```
 
 ## Style Guidelines
